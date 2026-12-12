@@ -1,0 +1,382 @@
+<!--
+태그 - 태그로 html을 조작하며 <> 홑화살괄호 사이에 태그명을 넣는 형태이다
+문법 - <title> 시작태그와 그 중간에 컨텐츠 </title> 마지막 종료태그를 넣는게 보통의 문법이며 콘텐츠를 합쳐서 요소라고 한다
+콘텐츠가 없는 문법 - <br> 빈 태그라고도 하며 예시로 br 태그가 있다
+주석은 이렇게 사용 된다 지금 감싸져 있는 것 처럼 된다
+
+부모 자식의 관계 
+여기서 쓴 태그들 중 head와 body 는 html 태그의 자식이 된다 반대로 html 태그는 head와 body태그의 부모가 왼다 그리고 부모가 같은 head와 body태그는 형제가 된다
+나머지 코드들도 모두 마찬가지다 meta나 title같은 경우도 형제다 
+사용 위치에 따라 부모, 자식, 형제 관계가 형성 된다 
+
+줄바꿈과 들여쓰기
+작성할 때 줄 바꿈과 들여쓰기를 하는데 보통 암묵적으로 지키는 규칙이며 하는 이유는 가독성 때문이다 가독성은 얼마나 쉽게 읽히는가를 나타내는 정도이며 좋은 코드는 가독성도 좋아야 한다 그리고 수정이나 내용파악을 위해 가독성을 하는 것이 좋다 
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Document</title></head><body></body></html>
+이렇게 줄바꿈이나 들여쓰기 하지 않으면 가독성이 떨어져 코드를 읽고 고치기가 힘들다 적절하게 사용하는 것이 제일 좋다 
+-->
+
+<!DOCTYPE html> <!-- html 문서를 작성할 때 항상 처음에 넣어야 하는 "DTD" -->
+<html lang="en"> <!-- html문서의 시작과 끝을 의미 하며 모든 태그느 html안에 작성해야 한다-->
+<head> <!-- 뮨서의 메타데이터를 정의하는 영역 -->
+       <!-- 메타데이터란 웹 브라우저에는 직접 노출되지 않는다 보통 meta, title, link, style, script등의 태그를 사용해 문서의 여러 정보를 정의한다 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>my first web page</title> <!-- 문서의 제목을 지정하는 데 사용된다 반드시 1개의 title 태그를 사용해 html문서의 제목을 지정해야 한다-->
+</head>
+<body> <!-- 웹 브라우저에 노출 되는 내용을 작성하는 영역이다 웹브라우저에서 표시되는 모든 내용은 body 태그 영역안에 작성한다-->
+  <h1>Heading level 1</h1> <!-- hn 태그 제목이나 주제를 나타내는 텍스트를 표현할 때 사용 -->
+  <h2>Heading level 2</h2> <!-- 총 6개가 있고h는 heading n은 중요도를 나타낸다-->
+  <h3>Heading level 3</h3>
+  <h4>Heading level 4</h4>
+  <h5>Heading level 5</h5>
+  <h6>Heading level 6</h6>
+  <P>나의 첫 번째 웹 페이지</P> <!-- p태그 본문의 문단을 작성할 때 사용한다 보통 제목이나 주제가 아니면 본문이기에 p 태그를 자주 사용한다 -->
+  <p>
+    안녕하세요,
+    코딩하기 좋은 날 이네요 <!-- 이 코드는 한 줄로 출력된다 이유로는 모든 명령이나 지시를 태그로 해야하기에 줄 바꿈이라는 간단한 것도 br 태그를 이용해야 한다 -->
+  </p>
+  <p>
+    안녕하세요, <br>
+    코딩하기 좋은 날 이네요
+  </p>
+  <blockquote cite="https://ko.wikipedia.org/wiki/HTML"> <!-- 출처에서 인용한 문단 단위의 텍스트를 작성할 때 사용한다 이때 출처가 확실하다면 인용문 cite 속성으로 출처 경로를 명시해야한다-->
+    <p>하이퍼 덱스트 마크업 언어는 웹페이지를 위한 지배적인 마크업 언어이다</p>
+  </blockquote>
+  <p>차세대웹기술지원센터의 데이터에 따르면<q cite="https://www.koreahtml5.kr/front/stats/browser/browserUseStats.do">2021년 대한민국에서 가장 점유율이 높은 웹 브라우저는 크롬입니다</q></p>
+  <p>세일 기간을 맞이해 할인된 금액으로( 정가 <del>3000000원 </del><ins>1000원</ins>)해드리겠습니다 </p>
+  <!-- ins는 새로 추가도니 텍스트임을 나타낼 때 del은 기존에 있던 텍스트가 삭제된 텍스트임을 다타낼 때 사용 된다-->
+  <p>물의 화학식은 H<sub>2</sub>0 <br> <!-- sub, sup태그는 각각 아래 첨자 위 첨자에 해당하는 텍스트를 작성할 때 사용한다-->
+    4<sup>2</sup>은 16입니다</p>
+  <div class="anime"> <!-- 관련 있는 요소끼리 그룹짓는 작업을 다른 영역과 분리한다는 의미로 공간 분할이라고 한다 페이지에서는 보이지 않지만 관련있는 것들을 묶어놓으면 구조가 깔끔해지고 보기 더 수월해지기에 하면 좋다 페이지가 바뀌는 건 아니다 -->
+    <p>애니 소개</p>
+    <p>애니 소개 페이지</p>
+  </div>
+  <div class="music">
+    <p>노래 소개</p>
+    <p>노래 소개 페이지</p>
+  </div>
+  <p>영화 소개</p>
+  <p>영화 소개 페이지<span>레전드 하이라이트 싹싹 김치 부분</span>입니다</p> <!-- 여기 span안에 감싸져 있는 부분만 디자인을 다르게 적용할 수 있다 이것도 마찬가지로 공간을 분할해 span부분만 디자인을 바꾸는 것이다 텍스트도 인라인 요소이기에 스타일 적용이 가능하다
+  참고로 스타일 적용 안해서 이 상태는 뭐가 바뀌진 않는다 -->
+
+  <h1>좋아하는 노래</h1>
+  <ul> <!-- 목록 형태로 된 태그 ul 태그 안에 자식으로 li 태그를 넣으면 목록이 된다 ul은 순서가 없는 비순서형 목록이다 내용마다 글머리가 붙는다 -->
+    <li>오늘도 빛나는 너에게</li>
+    <li>관계</li>
+    <li>나랑 같이 걸을래</li>
+    <li>취기를 빌려</li>
+  </ul>
+  <ol> <!-- ol은 순서형 목록으로 ul과 같이 자식으로 li 태그를 둔다 목록 내용에 번호가 붙는다 -->
+    <li>건물사이에 피어 난 장미</li>
+    <li>퇴사할게요</li>
+    <li>her</li>
+    <li>jackpot</li>
+  </ol>
+  <dl> <!-- dl은 정의형 목록으로 다른 목록과 다르게 자식으로 dt, dd를 둔다 dt는 내용 dd는 dt를 설명하는 태그이다 -->
+    <dt>첫번째 목록</dt>
+    <dd>발라드나 잔잔한 느낌으로 언제나 듣기 편함</dd>
+    <dt>두번째 목록</dt>
+    <dd>신나는 느낌으로 기분 좋을때 듣기 편하다</dd>
+  </dl>
+
+  <!-- html 외,내부 링크를 생성한다 a 태그는 대상 경로를 의미 하는 href 속성을 필수로 사용해야 하고 그 외에 target, title 속성을 선택해서 사용 할 수 있다-->
+  <a href="https://www.google.com" target="_blank" title="구글 첫 화면">구글</a>
+  <!-- target 속성 - 속성값으로 _blank, _parent, _self, _top을 사용할 수 있다 하지만 새창으로 열리는 방식인 _blank를 제외하고는 서의 사용 하지 않는다 href 속성과 다르게 생략 가능하다 -->
+  <!-- title 속성 - 링ㄹ크를 설명할 수 ㅣㅇㅆ는 텍스트를 작성한다 a 태그의 콘텐츠 만으로 표현하지 못한 설명을 적으면 된다 target와 마찬가지로 생략 가능하다 -->
+  
+  <!-- 이미지 객체를 삽입하고 싶을 때는 img 태그를 사용한다 src 속성과 alt 속성으로 구성 된다 -->
+  <img src="./final_image.png" alt="마지막 사진">
+  <!-- src 속성 이미지 경로는 항상 실행되는 html 파일의 위치가 기준 이다 src 속성에 경로를 입력할 때는 경로 입력에서만 사용할 수 있는 몇가지 약속된 기호가 있다 
+  ./   -  현재 폴더
+  ../  -  상위 폴더 
+  삽입하려는 이미지 파일이 같은 폴더에 있다면 ./ 이게 아니라 상위 폴더에 있다면 ../ 기호를 사용한다
+  ../../ 이런경우 상위폴더의 상위폴더를 의미 하게 된다 또한 삼입한 이미지가 제대로 나오지 않는 다면 src 속성에 이미지 경로를 잘못 입력한 경우 이니 경로를 다시 한번 확인하자 
+  -->
+  <!-- alt 속성 설명할 텍스트를 넣는다-->
+
+  <a href="https://www.google.com" target="_blank">
+    <img src="my_image.png" alt="구글 사진">
+  </a>
+  <!-- 이미지 링크 a 태그 안에 img 태그를 사용하면 이미지를 클릭 했을때 해당 링크로 이동할 수 있다 이를 이미지 링크라고 부른다 -->
+
+
+  <p>안녕하십니다 저는 성일정보고 소프트웨어 개발과 1학년 <strong>김현빈</strong>입니다</p>
+  <!-- 텍스트의 의미를 강조하고 싶을 때 사용한다 ( 텍스트를 굵게 한다 ) 시각적으로 텍스트를 굵게 표시하는 것뿐 아니라 웹 브라우저에 중요한 부분임을 알려주는 역할을 한다 -->
+  <p><strong>안녕하십니다 저는 성일정보고 소프트웨어 개발과 1학년 <strong>김현빈</strong>입니다</strong></p>
+  <!-- 위 코드와 같이 중첩도 가능하다 -->
+  
+  <p>안녕하십니까 성일정보고 극예술 연구회 <em>22기</em> 김현빈 입니다</p>
+  <!-- em도 텍스트를 강조하며 텍스트가 기울어져 보인다 -->
+  <p><em>안녕하십니까 성일정보고 극예술 연구회 <em>22기</em> 김현빈 입니다</em></p>
+  <!-- 물론 중첩도 사용가능 하고 강조효과는 동일하지만 구조적으로 더욱 더 강조하는 의미가 된다 -->
+
+  <!-- 
+  <form action="서버 url" method="get 또는 post"></form> 형식은 이렇게 쓰며 폼을 구성하는 태그는 모두 form 태그안에 작성한다
+  action 속성 - 폼 요소에서 사용자와 상호작용으로 입력받은 값들을 전송할 서버의 url 주소를 지정한다
+  method 속성 - 입력받은 값을 서버에 전송할 때 송신 방식을 적는다 get 또는 post를 사용한다 
+  -->
+
+  <input type="종류" name="이름" value="" > <!-- type 속성은 필수고 name과 value 속성은 선택이다 -->
+  <!-- 
+  type 속성은 엄청 다양 하다 실무에서 자주 다루는 것을을 간단하게 10개로 추린것이 아래 있는 표이다
+  
+  text - 한 줄 텍스트를 입력할 수 있는 요소 생성
+  password - 비밀번호 입력 요소 생성
+  number - 숫자만 입력할 수 있는 요소 생성
+  email - 이메일 주소 입력 요소 생성
+  url - 웹 주소 입력 요소 생성
+  file - 파일 업로드 요소 생성
+  button - 버튼 요소 생성
+  checkbox - 체크박스 요소 생성
+  hidden - 숨김 요소 생성
+  image - 이미지 버튼 요소 생성 따라서 
+  
+  더욱 다양 하지만 자주 쓰는 것을 조금만 추려서 위에 표로 나타냈다 
+  -->
+
+  <input type="text">
+  <input type="password">
+  <input type="number">
+  <input type="email">
+  <input type="url">
+  <input type="file">
+  <input type="button">
+  <input type="checkbox">
+  <input type="hidden">
+  <input type="image">
+
+  <!-- 
+  name 속성 - 입력 요소의 이름을 작성한다 form 태그에 의해 서버로 전송될 때 name 속성에 적힌 값이 이름으로 지정됨 지정된 이름으로 식별할 수 있다 
+  value 속성 - 입력 요소의 초깃갑을 작성 한다 보통 수동으로 받지만 상황에 따라 초깃값이 필요할 때 사용한다 
+  -->
+
+  <label> <!-- form 태그 안에서 상호작용 요소에 이름을 붙일 때 사용한다 시각 장애인이 웹을 탑색할 때 사용하는 보조 도구 스크린리더기가 label 태그로 연결된 상호작용 요소를 식별할 수 있다 -->
+    텍스트
+    <input type="text">
+  </label>
+
+  <form>
+    <fieldset>
+      <legend>기본 정보</legend>
+      <p>
+        <label for="userid">아이디</label>
+        <input type="text" id="userid">
+      </p>
+      <p>
+        <label for="passwd">비밀번호</label>
+        <input type="password" id="passwd">
+      </p>
+    </fieldset>
+    <fieldset>
+      <legend>선택 정보</legend>
+      <p>
+        <label for="age">나이</label>
+        <input type="number" id="age">
+      </p>
+      <p>
+        <label for="recommender">추천인</label>
+        <input type="text" id="recommender">
+      </p>
+    </fieldset>
+  </form>
+  <!-- fieldset 태그를 사용해 그룹을 지을 수 있다 fieldset태그로 그룹을 지으면 그룹별로 박스모양의 테두리가 생긴다 이렇게 그룹을 지은 요소는 legend 태그로 이름을 붙일 수 있다-->
+
+
+  <textarea>초깃값</textarea> <!-- 여러줄을 입력할 수 있게 만든 텍스트 상자 태그 -->
+
+
+  <select name="music" id="music"> <!-- 콤보 박스라 불리는 목록 선택형 박스를 만들 수 있다 서버 전송값을 value 속성으로 지정할 수 있고 생략하면 태그의 콘텐츠로 적은 텍스트가 값으로 전송된다 -->
+    <option value="오늘도 빛나는 너에게">오늘도 빛나는 너에게</option>
+    <option value="낮에 뜨는 달">낮에 뜨는 달</option>
+    <option value="나랑 같이 걸을래">나랑 같이 걸을래</option>
+    <option value="좋아해">좋아해</option>
+  </select>
+ 
+  <select name="music" id="music"> <!-- optgroup 태그로 항목들을 그룹 지을 때 반드시 label 속성을 사용해야 한다-->
+    <optgroup label="발라드">
+      <option value="오늘도 빛나는 너에게">오늘도 빛나는 너에게</option>
+      <option value="낮에 뜨는 달">낮에 뜨는 달</option>
+    </optgroup>
+    <optgroup label="잔잔한">
+      <option value="나랑 같이 걸을래">나랑 같이 걸을래</option>
+      <option value="좋아해">좋아해</option>
+    </optgroup>
+  </select>
+
+  <select name="music" id="music" size="3" > <!-- 콤보 박스에서 화면에 노출 되는 항목 개수를 지정하는 속성이다 숫자를 적으면 되고 생략할 경우 기본으로 1개 항목이 표시된다-->
+    <option value="오늘도 빛나는 너에게">오늘도 빛나는 너에게</option>
+    <option value="낮에 뜨는 달">낮에 뜨는 달</option>
+    <option value="나랑 같이 걸을래">나랑 같이 걸을래</option>
+    <option value="좋아해">좋아해</option>
+  </select>
+
+  <select name="music" id="music" multiple> <!-- 콤보 박스는 기본으로 1개 선택이 가능 하지만 mutiple 속성을 사용할 수 있다 -->
+    <option value="오늘도 빛나는 너에게">오늘도 빛나는 너에게</option>
+    <option value="낮에 뜨는 달">낮에 뜨는 달</option>
+    <option value="나랑 같이 걸을래">나랑 같이 걸을래</option>
+    <option value="좋아해">좋아해</option>
+  </select>
+
+  <select name="music" id="music"> <!-- selected 속성은 기본 값으로 표시하는 것이다 -->
+    <option value="오늘도 빛나는 너에게">오늘도 빛나는 너에게</option>
+    <option value="낮에 뜨는 달" selected>낮에 뜨는 달</option>
+    <option value="나랑 같이 걸을래">나랑 같이 걸을래</option>
+    <option value="좋아해">좋아해</option>
+  </select>
+
+  <button>버튼 내용</button> <!-- 버튼 요소를 추가 하며 속성으로 submit, reset, button을 지정할 수 있다 아래 코드와 같이 활용도 가능 하다 -->
+  <button type="submit">
+    <img src="my_image.png" alt="구글">
+    구글에 등록하기
+  </button>
+
+  <!-- 다음은 form 관련 태그에서 공통으로 사용 가능한 속성들을 예제코드로 알아보겠습니다 -->
+
+  <input type="text" disabled> <!-- 상호작용 요소를 비활성화 하며 input, textarea, select, button 태그에 사용 사능 하다 -->
+  <button disabled>비활성</button>
+
+  <input type="password" readonly> <!-- 요소를 읽기 전용으로 변경한다 읽기 전용으로 변경 되면 텍스트 입력이 되진 않지만 드래그 해서 내용 복사는 가능하다 -->
+  <textarea readonly>읽기 전용</textarea>
+
+  <input type="url" maxlength="4"> <!-- 입력 가능한 글자 수를 제한한다 -->
+  <textarea maxlength="4">최대 4글자</textarea> 
+
+  <fieldset > <!-- checked 속성을 사용해 선택된 상태로 표기 된다 checbox나 radio인 요소만 사용 가능하다  -->
+    <legend>좋아하는 과일</legend>
+    <input type="checkbox" id="banana" name="banana" value="banana">
+    <label for="banana">바나나</label>
+    <input type="checkbox" id="apple" name="apple" value="apple" checked>
+    <label for="apple">사과</label>
+  </fieldset>
+
+  <input type="tel" placeholder="전화번호를 입력해주세요">
+  <!-- 속성을 tel로 지정하면 전화번호를 입력해야 한다 이럴 때 사용자에게 알려주기 위해 placeholder 속성을 사용한다 -->
+
+  <table> <!-- table 태그로 표를 생성하고 표 관련 태그는 모두 table 안에서 사용 한다 -->
+    <caption>음악 목록</caption> <!-- 웹 접근성 향상방법의 하나로 표 제목을 지정합니다 제목은 caption 태그로 지정하기에 표 만들때에는 반드시 caption 태그를 사용해야 한다 -->
+    <tr> <!-- tr 태그는 표에서 행을 생성한다 하나 당 하나의 행을 생성하기에 여러개를 원한다면 여러번 사용 하면 된다 --> 
+      <th>번호</th> <!-- 표에서 열을 생성할 때 사용한다 th 태그는 table header로 제목 부분으로 쓰입니다 -->
+      <th>제목</th> 
+      <th>가수</th>
+    </tr>
+    <tr>
+      <td>1</td>   <!-- 표에서 열을 생성할 때 사용한다 td 태그는 table data로 데이터 부분으로 쓰입니다 -->
+      <td>candy</td>
+      <td>H.O.T</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>좋은 날</td>
+      <td>아이유</td>
+  </table>
+
+  <table> 
+    <caption>음악 목록</caption> 
+    <thead>
+       <tr>
+        <th>번호</th>
+        <th>제목</th>
+        <th>가수</th>
+        <th>좋아함 정도</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>candy</td>
+        <td>H.O.T</td>
+        <td rowspan="2">극 최상</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>좋은 날</td>
+        <td>아이유</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td>좋은 이유</td>
+        <td colspan="3">가사가 좋아서</td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <table> 
+    <col style="width:80px">
+    <colgroup span="2" style="width:150px"></colgroup>
+    <col style="width:100px">
+    <caption>음악 목록</caption> 
+    <thead>
+       <tr>
+        <th>번호</th>
+        <th>제목</th>
+        <th>가수</th>
+        <th>좋아함 정도</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>candy</td>
+        <td>H.O.T</td>
+        <td rowspan="2">극 최상</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>좋은 날</td>
+        <td>아이유</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td>좋은 이유</td>
+        <td colspan="3">가사가 좋아서</td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <table>
+    <tr>
+      <th scope="col">구분</th>     <!-- 순전히 웹 접근성 향상을 위한 태그 이며 th 태그로 작성되는 제목의 범위가 명확하기 않기에 범위를 지정하며 웹 접근성을 향상시키는 것이다 -->
+      <th scope="col">중간 고사</th>
+      <th scope="col">기말 고사</th>
+    </tr>
+    <tr>
+      <th scope="row">전공</th>
+      <td>A+</td>
+      <td>A</td>
+    </tr>
+    <tr>
+      <th scope="row">교양</th>
+      <td>A</td>
+      <td>B+</td>
+    </tr>
+  </table>
+
+  <audio src="audio.mp3" controls></audio> <!-- 항상 src 속성과 함께 사용한다 컨트롤 패널이 노출되도록 controls 속성을 설정하면 좋다 현재 노래가 없어 재생은 안된다 -->
+  <video src="video.mp4" controls></video> <!-- 항상 src 속성과 함께 사용한다 컨트롤 패널이 노출되도록 controls 속성을 설정하면 좋다 현재 영상이 없어 재생은 안된다 -->
+
+<h2>오디오 재생</h2>
+
+<audio controls>
+    <source src="media/audio.mp3" type="audio/mpeg">
+</audio>
+
+<h2>영상 재생</h2>
+
+<video controls width="500">
+    <source src="media/video.mp4" type="video/mp4">
+</video>
+
+<!-- 모든 태그에서 공통으로 사용할 수 있는 글로벌 속성 -->
+<!-- 각 태그에 사용할 수 있는 속성이 정해져 있습니다 하지만 태그종류 상관없이 모든 태그에서 사용할 수 있는 속성이 글로벌 속성이다 -->
+
+<p class="red-color">글로벌 속성</p> <!-- 클래스 명을 지정할 때 사용한다 클래스명은 css에서 클래스 선택자로 활용하고 같은 클래스명은 여러 요소가 중복해서 가질 수 있다 -->
+<h1 id="title">제목 ( 글로벌 속성 )</h1> <!-- 요소에 아이디를 지정할 때 사용한다 css에서 아이디 선택자로 활용하며 중복이 안된다 -->
+<!-- style 속성도 있지만 다음에 배울 때 더 자세히 다룬다 -->
+<p><span title="World Wide Web Consortium">W3C</span>는 국제 웹 표준 개발 기구 입니다</p> <!-- 요소에 추가 정보를 넣을 때 사용하며 속성을 넣은값에 마우스를 올리면 툴팁으로 표시된다 -->
+<html lang="ko"> <!-- 요소에 사용한 텍스트의 언어 코드를 지정할 때 사용 일반적으로 html문서의 언어코드는 html 태그의 lang 속성으로 작성한다 -->
+<p lang="de">Guten Morgen</p> <!-- 한국어로 기본 설정된 문서에 독일어가 나올 때 lang 속성에 독일어 언어 코드를 명시하면 웹 접근성을 높일 수 있다  -->
+<p data-name="spiderMan" data-hero="true">html 코드</p> <!-- 커스텀 속성을 만들 수 있다 사용자가 원하는 속성을 만들 수 있다 html 에는 data-name과 date-hero 라는 속성은 없지만 다음처럼 만들 수 있다 -->
+</body>
+</html>
